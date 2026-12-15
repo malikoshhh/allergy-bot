@@ -1,0 +1,5 @@
+aiogram>=3.4
+pytesseract>=0.3.10
+opencv-python>=4.8
+numpy
+# easyocr  — нужен, только если не установлен Tesseract
