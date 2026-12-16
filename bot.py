@@ -12,7 +12,7 @@ import sqlite3
 
 from aiogram import Bot, Dispatcher, F
 from aiogram.filters import Command, CommandStart
-from aiogram.types import (CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup,
+from aiogram.types import (BotCommand, CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup,
                            Message)
 
 import checker
@@ -203,6 +203,12 @@ async def main():
         raise SystemExit("Задайте переменную окружения BOT_TOKEN")
     db_init()
     bot = Bot(BOT_TOKEN)
+    # меню команд: кнопка «Меню» слева от поля ввода в Telegram
+    await bot.set_my_commands([
+        BotCommand(command="start", description="Начать работу"),
+        BotCommand(command="allergens", description="Выбрать или изменить аллергены"),
+        BotCommand(command="help", description="Справка и советы по съёмке"),
+    ])
     await dp.start_polling(bot)
 
 
